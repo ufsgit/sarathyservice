@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sarathy Service</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Icons (font-awesome or similar placeholder, using inline SVGs for accuracy) -->
+    <link rel="stylesheet" href="nav.css" />
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <!-- Simple Orange Square Icon representation -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="24" height="24" rx="4" fill="#FF5A00" />
+                        <path d="M7 12L10 15L17 8" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <span class="logo-text">SARATHY<span>SERVICE</span></span>
+            </div>
+        </div>
+
+        <div class="mobile-menu-btn" (click)="toggleMenu()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </div>
+
+        <nav class="nav-links" [class.active]="menuOpen">
+            <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+
+            <div class="nav-item-dropdown">
+                <div class="dropdown-trigger">
+                    <span>Customer</span>
+                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                        <path d="M1 1L5 5L9 1" stroke="#666" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="dropdown-menu">
+                    <a routerLink="/customer/add" routerLinkActive="active">Add Customer</a>
+                    <a routerLink="/customer" routerLinkActive="active">List Customer</a>
+                </div>
+            </div>
+
+            <div class="nav-item-dropdown">
+                <div class="dropdown-trigger">
+                    <span>Invoice</span>
+                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                        <path d="M1 1L5 5L9 1" stroke="#666" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="dropdown-menu">
+                    <a routerLink="/invoice-labour" routerLinkActive="active">Labour Invoice</a>
+                    <a routerLink="/invoice-insurance" routerLinkActive="active">Insurance Invoice</a>
+                </div>
+            </div>
+
+            <div class="nav-item-dropdown">
+                <div class="dropdown-trigger">
+                    <span>Ready for bill list</span>
+                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                        <path d="M1 1L5 5L9 1" stroke="#666" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="dropdown-menu">
+                    <a routerLink="/labour" routerLinkActive="active">Labour</a>
+                    <a routerLink="/insurance" routerLinkActive="active">Insurance</a>
+                </div>
+            </div>
+
+            <div class="nav-item-dropdown">
+                <div class="dropdown-trigger">
+                    <span>Reports</span>
+                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                        <path d="M1 1L5 5L9 1" stroke="#666" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="dropdown-menu">
+                    <a routerLink="/reports-bill-summary" routerLinkActive="active">Job card bill summary</a>
+                    <a routerLink="/reports-statement" routerLinkActive="active">Job card statement</a>
+                </div>
+            </div>
+
+            <div class="nav-item-dropdown">
+                <div class="dropdown-trigger">
+                    <span>Previous Bills</span>
+                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                        <path d="M1 1L5 5L9 1" stroke="#666" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="dropdown-menu">
+                    <a routerLink="/pre-labour" routerLinkActive="active">Labour</a>
+                    <a routerLink="/pre-insurance" routerLinkActive="active">Insurance</a>
+                </div>
+            </div>
+
+            <a routerLink="/vehicle-history" routerLinkActive="active">Vehicle History</a>
+
+            <div class="nav-item-dropdown">
+                <div class="dropdown-trigger">
+                    <span>My Profile</span>
+                    <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                        <path d="M1 1L5 5L9 1" stroke="#666" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="dropdown-menu">
+                    <a routerLink="/my-profile" routerLinkActive="active">Change Password</a>
+                </div>
+            </div>
+
+            <!-- <div class="header-right">
+                <div class="search-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="search-icon">
+                        <circle cx="11" cy="11" r="8" stroke="#999" stroke-width="2" />
+                        <path d="M21 21L16.65 16.65" stroke="#999" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <input type="text" placeholder="Search system..." />
+                </div>
+            </div> -->
+
+            <div class="nav-item-dropdown">
+                <div class="dropdown-trigger">
+                    <div class="user-profile">
+                        <div class="avatar">AD</div>
+                        <span class="username">Admin</span>
+                        <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                            <path d="M1 1L5 5L9 1" stroke="#666" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <div class="dropdown-menu">
+                            <a routerLink="/login" routerLinkActive="active">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </nav>
+    </header>
+</body>
+
+</html>

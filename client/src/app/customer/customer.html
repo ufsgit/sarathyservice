@@ -1,0 +1,86 @@
+<div class="list-customer-container">
+    <!-- Top Blue Header -->
+    <div class="blue-header">
+        <div class="header-left">
+            <span class="menu-icon">☰</span>
+            <span class="header-title">List Customer</span>
+        </div>
+        <button class="add-customer-btn" routerLink="/customer/add">Add Customer</button>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content-area">
+        <!-- Controls Row -->
+        <div class="controls-row">
+            <div class="search-section">
+                <label>Search:</label>
+                <input type="text" class="search-input" (input)="onSearch($event)">
+            </div>
+
+            <div class="right-controls">
+                <div class="entries-section">
+                    <label>Show</label>
+                    <select class="entries-select">
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                    <label>entries</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-responsive">
+            <table class="customer-table">
+                <thead>
+                    <tr>
+                        <th class="sortable">Serial No <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Customer Name <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Customer Address <span class="sort-icon">⇅</span></th>
+                        <th>Registration Number</th>
+                        <th>Chassis Number</th>
+                        <th>Engine Number</th>
+                        <th>Model Name</th>
+                        <th>Contact Number</th>
+                        <th>GSTIN No</th>
+                        <th class="sortable">Date of Sale <span class="sort-icon">⇅</span></th>
+                        <th>Email Id</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let customer of filteredCustomers; let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ customer.name }}</td>
+                        <td>{{ customer.address }}</td>
+                        <td>{{ customer.vehicleNo }}</td> <!-- Mapping Registration Number -->
+                        <td>{{ customer.chassisNo || '-' }}</td>
+                        <td>{{ customer.engineNo || '-' }}</td>
+                        <td>{{ customer.modelName || '-' }}</td>
+                        <td>{{ customer.phone }}</td>
+                        <td>{{ customer.gstin || '-' }}</td>
+                        <td>{{ customer.dateOfSale || '-' }}</td>
+                        <td>{{ customer.email }}</td>
+                    </tr>
+                    <tr *ngIf="filteredCustomers.length === 0" class="empty-state">
+                        <td colspan="11" class="text-center">No data available in table</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination Row -->
+        <div class="pagination-row">
+            <div class="showing-text">
+                Showing {{ filteredCustomers.length > 0 ? 1 : 0 }} to {{ filteredCustomers.length }} of {{
+                filteredCustomers.length }} entries
+            </div>
+            <div class="pagination-controls">
+                <button class="page-btn disabled">Previous</button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn disabled">Next</button>
+            </div>
+        </div>
+    </div>
+</div>

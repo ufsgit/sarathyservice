@@ -1,0 +1,224 @@
+<div class="invoice-container">
+    <div class="page-header header-blue">
+        <div class="header-title">
+            <div class="icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+            </div>
+            <h1>INVOICE (Insurance)</h1>
+        </div>
+        <button class="btn-action bg-red">Add to Ready for Bill</button>
+    </div>
+
+    <!-- FORM SECTION -->
+    <div class="form-section">
+        <div class="form-grid">
+            <!-- Row 1 -->
+            <div class="form-group">
+                <label>Branch Name:</label>
+                <input type="text" value="SARATHY MAIN WORKSHOP" readonly class="input-field bg-gray">
+            </div>
+            <div class="form-group">
+                <label>Registration No:</label>
+                <input type="text" class="input-field">
+            </div>
+            <div class="form-group">
+                <label>Customer Name:</label>
+                <input type="text" class="input-field">
+            </div>
+            <div class="form-group">
+                <label>Advisor Name:</label>
+                <select class="input-field">
+                    <option>--Select--</option>
+                </select>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="form-group">
+                <label>Jobcard No:</label>
+                <input type="text" class="input-field">
+            </div>
+            <div class="form-group">
+                <label>Model Name:</label>
+                <input type="text" class="input-field">
+            </div>
+            <div class="form-group">
+                <label>Mobile Number:</label>
+                <input type="text" class="input-field">
+            </div>
+            <div class="form-group">
+                <label>Mechanic Name:</label>
+                <select class="input-field">
+                    <option>--Select--</option>
+                </select>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="form-group">
+                <label>Jobcard Date:</label>
+                <input type="date" class="input-field">
+            </div>
+            <div class="form-group">
+                <label>KM Reading:</label>
+                <input type="number" class="input-field">
+            </div>
+            <div class="form-group">
+                <label>Insurance Company:</label>
+                <select class="input-field">
+                    <option>--Select--</option>
+                    <option>Bajaj Allianz</option>
+                    <option>ICICI Lombard</option>
+                    <option>HDFC Ergo</option>
+                </select>
+            </div>
+            <div class="form-group row-span-2">
+                <label>Insurance Address:</label>
+                <textarea class="input-field" rows="3"></textarea>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="form-group">
+                <label>Invoice No:</label>
+                <input type="text" class="input-field" placeholder="Auto-generated" readonly>
+            </div>
+            <div class="form-group">
+                <label>Chassis No:</label>
+                <input type="text" class="input-field">
+            </div>
+            <div class="form-group">
+                <label>Insurance GSTIN:</label>
+                <input type="text" class="input-field">
+            </div>
+            <!-- Address span -->
+
+            <!-- Row 5 -->
+            <div class="form-group">
+                <label>Invoice Date:</label>
+                <input type="date" class="input-field">
+            </div>
+            <div class="form-group">
+                <label>Engine No:</label>
+                <input type="text" class="input-field">
+            </div>
+            <div class="form-group">
+                <label>Invoice Type:</label>
+                <input type="text" value="Cash" readonly class="input-field bg-gray">
+            </div>
+            <div class="form-group">
+                <label>Repair Type:</label>
+                <select class="input-field">
+                    <option>--Select--</option>
+                    <option>First Free Service</option>
+                    <option>Second Free Service</option>
+                    <option>Third Free Service</option>
+                    <option>Paid Service</option>
+                    <option>AMC Service</option>
+                    <option>Accidental Repair</option>
+                    <option>Other Repairs (Within Warranty)</option>
+                    <option>Other Repairs (Outside Warranty)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <!-- Empty or maybe Surveyor -->
+            </div>
+            <div class="form-group">
+                <!-- Empty -->
+            </div>
+            <div class="form-group">
+                <label>Surveyor Name:</label>
+                <input type="text" class="input-field">
+            </div>
+
+        </div>
+
+        <div class="total-section">
+            <span class="total-label">Total Payable Amount :</span>
+            <span class="total-amount">Rs {{ totalPayable | number:'1.2-2' }}</span>
+        </div>
+    </div>
+
+    <!-- TABLE SECTION -->
+    <div class="table-section">
+        <div class="table-actions">
+            <button class="btn-print bg-red">Print</button>
+        </div>
+        <div class="responsive-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Labour Code</th>
+                        <th>Labour Name</th>
+                        <th>SAC Code</th>
+                        <th>Job Type</th>
+                        <th>Rate</th>
+                        <th>Dis %</th>
+                        <th>Dis</th>
+                        <th>Taxable Amt</th>
+                        <th>SGST %</th>
+                        <th>SGST</th>
+                        <th>CGST %</th>
+                        <th>CGST</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of insuranceItems; let i = index">
+                        <td>
+                            <select class="input-small" [(ngModel)]="item.labourCode">
+                                <option value="">--Select--</option>
+                                <option value="L001">L001</option>
+                            </select>
+                        </td>
+                        <td><input type="text" class="input-small" [(ngModel)]="item.labourName" readonly></td>
+                        <td><input type="text" class="input-small" [(ngModel)]="item.sacCode" readonly></td>
+                        <td>
+                            <select class="input-small" [(ngModel)]="item.jobType">
+                                <option value="">--Select--</option>
+                                <option>Paid Service</option>
+                                <option>Expense</option>
+                                <option>Free Service</option>
+                            </select>
+                        </td>
+                        <td><input type="number" class="input-small" [(ngModel)]="item.rate"
+                                (change)="calculateItem(item)"></td>
+                        <td><input type="number" class="input-small" [(ngModel)]="item.disPercent"
+                                (change)="calculateItem(item)"></td>
+                        <td><input type="number" class="input-small" [value]="item.disAmount | number:'1.2-2'" readonly>
+                        </td>
+                        <td><input type="number" class="input-small" [value]="item.taxableAmt | number:'1.2-2'"
+                                readonly></td>
+                        <td><input type="number" class="input-small" [(ngModel)]="item.sgstPercent" readonly></td>
+                        <td><input type="number" class="input-small" [value]="item.sgstAmount | number:'1.2-2'"
+                                readonly></td>
+                        <td><input type="number" class="input-small" [(ngModel)]="item.cgstPercent" readonly></td>
+                        <td><input type="number" class="input-small" [value]="item.cgstAmount | number:'1.2-2'"
+                                readonly></td>
+                        <td><input type="number" class="input-small" [value]="item.totalAmount | number:'1.2-2'"
+                                readonly></td>
+                        <td class="action-cell">
+                            <button class="btn-icon add" (click)="addRow()">+</button>
+                            <button class="btn-icon remove" (click)="removeRow(i)">-</button>
+                        </td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="6" style="text-align:right; font-weight:bold;">Total</td>
+                        <!-- using empty cells to align with columns -->
+                        <td>{{ totalDisAmount | number:'1.2-2' }}</td>
+                        <td>{{ totalTaxable | number:'1.2-2' }}</td>
+                        <td></td>
+                        <td>{{ totalSGST | number:'1.2-2' }}</td>
+                        <td></td>
+                        <td>{{ totalCGST | number:'1.2-2' }}</td>
+                        <td>{{ totalPayable | number:'1.2-2' }}</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<app-footer />

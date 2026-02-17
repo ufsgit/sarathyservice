@@ -1,0 +1,70 @@
+<div class="list-pre-insurance-container">
+    <!-- Top Blue Header -->
+    <div class="blue-header">
+        <div class="header-left">
+            <span class="menu-icon">☰</span>
+            <span class="header-title">Previous Bill(Insurance)</span>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content-area">
+        <!-- Controls Row -->
+        <div class="controls-row">
+            <div class="search-section">
+                <label>Search:</label>
+                <input type="text" class="search-input">
+            </div>
+
+            <div class="right-controls">
+                <div class="entries-section">
+                    <label>Show</label>
+                    <select class="entries-select">
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                    <label>entries</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-responsive">
+            <table class="pre-insurance-table">
+                <thead>
+                    <tr>
+                        <th class="sortable">Sl:No <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Customer Details <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Branch <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Jobcard No <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Invoice No <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Jobcard Date <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Service Type <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Model <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Total Amount <span class="sort-icon">⇅</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Empty State -->
+                    <tr class="empty-state">
+                        <td colspan="9" class="text-center">No data available in table</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination Row -->
+        <div class="pagination-row">
+            <div class="showing-text">
+                Showing 0 to 0 of 0 entries
+            </div>
+            <div class="pagination-controls">
+                <button class="page-btn disabled">Previous</button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn disabled">Next</button>
+            </div>
+        </div>
+    </div>
+</div>

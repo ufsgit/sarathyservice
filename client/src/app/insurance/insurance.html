@@ -1,0 +1,82 @@
+<div class="list-insurance-container">
+    <!-- Top Blue Header -->
+    <div class="blue-header">
+        <div class="header-left">
+            <span class="menu-icon">☰</span>
+            <span class="header-title">Ready for Bill List(Insurance)</span>
+        </div>
+        <!-- No Add button shown in the screenshot for this view, but could be added if needed. 
+             The prompt asks for "same ui of the add customer" which has a button, 
+             but the screenshot provided for this specific request doesn't show one. 
+             I'll leave it out to match the specific screenshot context for this specialized view,
+             or maybe add a placeholder if likely needed. The prompt is a bit conflicting.
+             "create this page with same ui of the add customer" -> implies structure.
+             Screenshot shows "Ready for Bill List(Insurance)".
+             I will add the button for consistency with "Add Customer" UI request, but maybe label it appropriately or hide if not needed.
+             Actually, the screenshot shows a list view. Usually "Add" buttons are standard.
+             Let's include it for consistency with the "same ui" request. -->
+        <!-- <button class="add-btn">Add Insurance</button> -->
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content-area">
+        <!-- Controls Row -->
+        <div class="controls-row">
+            <div class="search-section">
+                <label>Search:</label>
+                <input type="text" class="search-input">
+            </div>
+
+            <!-- Screenshot doesn't show "Show entries" but standard UI does. I'll keep it for consistency. -->
+            <div class="right-controls">
+                <div class="entries-section">
+                    <label>Show</label>
+                    <select class="entries-select">
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                    <label>entries</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-responsive">
+            <table class="insurance-table">
+                <thead>
+                    <tr>
+                        <th class="sortable">Sl:No <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Customer Details <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Branch <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Jobcard No <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Invoice No <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Jobcard Date <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Service Type <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Model <span class="sort-icon">⇅</span></th>
+                        <th class="sortable">Total Amount <span class="sort-icon">⇅</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Empty State -->
+                    <tr class="empty-state">
+                        <td colspan="9" class="text-center">No data available in table</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination Row -->
+        <div class="pagination-row">
+            <div class="showing-text">
+                Showing 0 to 0 of 0 entries
+            </div>
+            <div class="pagination-controls">
+                <button class="page-btn disabled">Previous</button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn disabled">Next</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,80 @@
+<div class="login-container">
+    <!-- Left Side: Image & Branding -->
+    <div class="login-left">
+        <div class="overlay">
+            <h1 class="brand-title">Sarathy Motors</h1>
+            <p class="brand-subtitle">Experience the new drive with world-class performance and luxury.</p>
+        </div>
+    </div>
+
+    <!-- Right Side: Login Form -->
+    <div class="login-right">
+        <div class="login-content">
+            <h2 class="welcome-text">Welcome</h2>
+            <p class="login-subtitle">Login with Credentials</p>
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+
+                <div class="form-group">
+                    <label for="email">Email Id</label>
+                    <div class="input-wrapper">
+                        <span class="icon">
+                            <!-- Inline SVG for Mail Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                viewBox="0 0 16 16">
+                                <path
+                                    d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z" />
+                            </svg>
+                        </span>
+                        <input type="email" id="email" formControlName="email" placeholder="sarathy@company.com">
+                    </div>
+                    <div *ngIf="f['email'].touched && f['email'].invalid" class="error-message">
+                        <small *ngIf="f['email'].errors?.['required']">Email is required</small>
+                        <small *ngIf="f['email'].errors?.['email']">Invalid email format</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <span class="icon">
+                            <!-- Inline SVG for Lock Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                viewBox="0 0 16 16">
+                                <path
+                                    d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM5 8h6a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />
+                            </svg>
+                        </span>
+                        <input type="password" id="password" formControlName="password" placeholder="••••••••••••">
+                    </div>
+                    <div *ngIf="f['password'].touched && f['password'].invalid" class="error-message">
+                        <small *ngIf="f['password'].errors?.['required']">Password is required</small>
+                    </div>
+                    <div class="forgot-wrapper">
+                        <a href="#" class="forgot-password">Forgot your password?</a>
+                    </div>
+                </div>
+
+                <button type="submit" [disabled]="loginForm.invalid || isLoading" class="submit-btn">
+                    <span *ngIf="!isLoading">Login</span>
+                    <div *ngIf="isLoading" class="spinner"></div>
+                </button>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <div class="social-login">
+                    <button type="button" class="social-btn google">G</button>
+                    <button type="button" class="social-btn facebook">f</button>
+                </div>
+
+                <p class="signup-link">
+                    Don't have account? <a href="#">Register Now</a>
+                </p>
+
+                <p class="footer-copy">2018 © Cyberia Softwares Pvt.Ltd</p>
+            </form>
+        </div>
+    </div>
+</div>

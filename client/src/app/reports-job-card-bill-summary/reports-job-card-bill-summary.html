@@ -1,0 +1,264 @@
+<div class="report-container">
+    <div class="page-header">
+        <div class="header-title">
+            <h1>Job Card Bill Summary</h1>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <div class="filter-row">
+            <div class="filter-group">
+                <label>Branch :</label>
+                <select class="filter-input bg-gray" disabled>
+                    <option selected>SARATHY MAIN WORKSHOP [101]</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Service :</label>
+                <select class="filter-input">
+                    <option>Paid Service</option>
+                    <option>Free Service</option>
+                    <option>Expense</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Search Option :</label>
+                <select class="filter-input">
+                    <option>Custom Date</option>
+                    <option>Month to Date</option>
+                    <option>Previous Month</option>
+                    <option>Year to Date</option>
+                    <option>Previous Year</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="filter-row">
+            <div class="filter-group">
+                <label>Date From :</label>
+                <input type="date" class="filter-input date-input">
+            </div>
+            <div class="filter-group">
+                <label>Date To :</label>
+                <input type="date" class="filter-input date-input">
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls Row -->
+    <div class="controls-row">
+        <div class="left-controls">
+            <button class="btn-export csv">CSV</button>
+            <button class="btn-export excel">Excel</button>
+        </div>
+        <div class="right-controls">
+            <label>Show</label>
+            <select class="entries-select">
+                <option>10</option>
+                <option>25</option>
+                <option>50</option>
+                <option>100</option>
+            </select>
+            <label>entries</label>
+        </div>
+    </div>
+
+    <div class="table-container" style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        <div class="th-content">JobCard</div>
+                    </th>
+                    <th>
+                        <div class="th-content">JobCard Date</div>
+                    </th>
+                    <th>
+                        <div class="th-content">Branch Name</div>
+                    </th>
+                    <th>
+                        <div class="th-content">
+                            Mechanic
+                            <select class="th-input">
+                                <option>--Select Mechanic--</option>
+                            </select>
+                        </div>
+                    </th>
+                    <th>
+                        <div class="th-content">
+                            Advisor
+                            <select class="th-input">
+                                <option>--Select Advisor--</option>
+                            </select>
+                        </div>
+                    </th>
+                    <th>
+                        <div class="th-content">
+                            Repair Type
+                            <select class="th-input">
+                                <option>--Select--</option>
+                                <option>First Free Service</option>
+                                <option>Second Free Service</option>
+                                <option>Third Free Service</option>
+                                <option>Paid Service</option>
+                                <option>AMC Service</option>
+                                <option>Accidental Repair</option>
+                                <option>Other Repairs (Within Warranty)</option>
+                                <option>Other Repairs (Outside Warranty)</option>
+                            </select>
+                        </div>
+                    </th>
+                    <th>
+                        <div class="th-content">
+                            Insurance Company
+                            <select class="th-input">
+                                <option>--Select Insurance Company--</option>
+                            </select>
+                        </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Model Name </div>
+                    </th>
+                    <th>
+                        <div class="th-content">HSN/SAC </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Invoice no </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Invoice Customer </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Mobile Number </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Invoice Date </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Register No </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Chassis Number </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Engine Number </div>
+                    </th>
+                    <th>
+                        <div class="th-content">KM Reading </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Insurance Surveyor </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Paid Service Amt </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Free Service Amt </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Expense Service Amt </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Customer GSTN </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Discount </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Taxable Amount </div>
+                    </th>
+                    <th>
+                        <div class="th-content">SGST/UTGST(9) </div>
+                    </th>
+                    <th>
+                        <div class="th-content">CGST(9) </div>
+                    </th>
+                    <th>
+                        <div class="th-content">KFC(1) </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Invoice Type </div>
+                    </th>
+                    <th>
+                        <div class="th-content">Invoice Amount </div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Empty row or dummy data -->
+                <tr>
+                    <td>JC001</td>
+                    <td>2023-10-01</td>
+                    <td>Sarathy Main</td>
+                    <td>Mech A</td>
+                    <td>Adv B</td>
+                    <td>Paid Service</td>
+                    <td>-</td>
+                    <td>Model X</td>
+                    <td>9987</td>
+                    <td>INV001</td>
+                    <td>John Doe</td>
+                    <td>9876543210</td>
+                    <td>2023-10-01</td>
+                    <td>KL-01-AB-1234</td>
+                    <td>CH123</td>
+                    <td>EN123</td>
+                    <td>15000</td>
+                    <td>-</td>
+                    <td>1000.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>GST123</td>
+                    <td>100.00</td>
+                    <td>900.00</td>
+                    <td>81.00</td>
+                    <td>81.00</td>
+                    <td>0.00</td>
+                    <td>Cash</td>
+                    <td>1062.00</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+    <!-- Pagination -->
+    <div class="pagination">
+        <span style="flex-grow:1; text-align:right; margin-right:10px;">Previous</span>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <span style="margin-left:5px;">Next</span>
+    </div>
+
+    <!-- Footer Summary -->
+    <div class="summary-footer">
+        <div class="summary-item">
+            <label>Total SGST/UTGST(9) Amount</label>
+            <input type="text" class="summary-input">
+        </div>
+        <div class="summary-item">
+            <label>Total Taxable Amount</label>
+            <input type="text" class="summary-input">
+        </div>
+        <div class="summary-item">
+            <label>Total Discount</label>
+            <input type="text" class="summary-input">
+        </div>
+        <!-- Extra field seen in screenshot -->
+        <div class="summary-item">
+            <label>Total GST Amount</label>
+            <input type="text" class="summary-input">
+        </div>
+        <div class="summary-item">
+            <label>Total KFC Amount</label>
+            <input type="text" class="summary-input">
+        </div>
+        <div class="summary-item">
+            <label>Total Invoice Amount</label>
+            <input type="text" class="summary-input">
+        </div>
+    </div>
+</div>
+
+<app-footer />
